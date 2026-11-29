@@ -16,19 +16,11 @@ publish it as a release collection until those matching packages are available.
 - **Core:** shared systems and mod-pack behavior. ACE is selected once through
   **ACE All in One Dev**,
   including ACE Core Dev and ACE Medical Core Dev; CSI supports the compass.
-- **Units:** units, loadouts, weapons, ammunition, vehicles and their overrides.
-  It also selects the shared gameplay baseline, including suppression and mortars,
-  so those systems do not depend on whether a mission places a particular object.
-- **Missions:** worlds, headers, terrain requirements and mission-specific data.
-- **GC Workshop:** the full collection, including optional content. Nothing in
-  Core, Units, Missions or Lobby depends on this collection.
-
-The six direct entries are the base game, the four GC Dev projects and optional
-Map Drawing. Native transitive dependencies supply the rest, keeping the equipment
-and terrain lists with their owners. The collection retains the previous selected mod set; it does not enable every
-addon installed on the author's machine. Map Drawing stays a collection option,
-not a Core or Lobby requirement. Existing TilW-based crew/mission resources still
-require TilW on Units/Missions; Lobby and Core do not require that framework.
+- **Units** owns the shared loadouts and equipment overrides.
+- **Missions** owns the mission worlds, headers and per-scenario runtime addon lists.
+- **GC Workshop** declares the optional terrain, equipment, framework and gameplay
+  providers used across both libraries. Open this project to author against the
+  entire pack. Its Missions Dev dependency is `62D55563549DA97C`.
 
 ## Downloading and updating
 
@@ -40,10 +32,8 @@ been updated; the native dependency update action handles that separately.
 Loading it activates its dependency set; loading an addon is not a background
 updater. Republish the collection when its selected dependencies change.
 
-Do not use this full collection as a minimal mission/server dependency list.
-Use the mission's actual addon requirements instead. Reforger's package dependency
-graph is package-wide: GC Units currently loads the shared unit library, not just
-the equipment placed in one scenario.
+Use the GC Lobby mission launcher on the server. Configure always-on systems in
+the server baseline or GC Core. Keep the authoring collection out of that baseline.
 
 Keep this project outside GC Lobby's Workshop package. The migration receipt and
 validation live in the GC Lobby repository at
