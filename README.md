@@ -15,8 +15,7 @@ publish it as a release collection until those matching packages are available.
 
 - **Core:** shared systems and mod-pack behavior. Core loads ACE All in One Dev,
   ACE Wirecutters Dev and ACE Medical AI Dev. CSI supports the compass.
-  The full collection pairs RHS Status Quo with ACE RHS Compat Dev here
-  so Core can still load without RHS.
+  GC Workshop includes RHS Status Quo separately so Core can load without it.
 - **Units** owns the shared loadouts and equipment overrides.
 - **Missions** owns the mission worlds, headers and per-scenario runtime addon lists.
 - **GC Workshop** declares the optional terrain, equipment, framework and gameplay
