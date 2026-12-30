@@ -1,6 +1,6 @@
 # GC Workshop
 
-Metadata-only collection for loading and downloading the complete GC addon set.
+Metadata-only collection for loading and downloading the shared GC addon set.
 Open `addon.gproj` in Workbench, with the Core, Units, Missions and Lobby Dev
 checkouts available. There are no scripts, overrides, bundled third-party assets,
 or MCP requirements in this addon.
@@ -18,9 +18,15 @@ publish it as a release collection until those matching packages are available.
   GC Workshop includes RHS Status Quo separately so Core can load without it.
 - **Units** owns the shared loadouts and equipment overrides.
 - **Missions** owns the mission worlds, headers and per-scenario runtime addon lists.
-- **GC Workshop** declares the optional terrain, equipment, framework and gameplay
-  providers used across both libraries. Open this project to author against the
-  entire pack. Its Missions Dev dependency is `62D55563549DA97C`.
+- **GC Workshop** declares shared terrain, equipment, framework and gameplay
+  providers. Its Missions Dev dependency is `62D55563549DA97C`. Install any
+  additional providers in the mission's runtime list before editing that world.
+
+Keep Tactical Flava components separate. The umbrella includes BM-21.
+WolfsBuildingPack remains a direct requirement because other terrains use it
+without Longmoor. Zagoria 89 BMP2 and its fix are mission-specific because
+the vehicle requires TALOS. M4 MAAWS brings Laser Rangefinder when selected.
+These packages remain available to individual missions.
 
 ## Downloading and updating
 
